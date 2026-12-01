@@ -14,7 +14,7 @@ Este proyecto es una **página estática**: `index.html` + `datos.js` + `main.js
 - Para confirmar que ya está publicado:
   `curl -s https://api.github.com/repos/thewineloft7/thewineloft/commits/<sha>/status`
   → `state: "success"` y «Deployment has completed». (vercel.app puede estar bloqueado desde la terminal; la API de GitHub no.)
-- Si se cambia `main.js` o `styles.css`, subir el número `?v=AAAAMMDDn` en los tres `<script>`/`<link>` de `index.html`.
+- Si se cambia `main.js`, `styles.css` o `datos.js`, subir el número `?v=AAAAMMDDn` en todos los `?v=` de `index.html` (son cuatro).
 - Antes de editar, `git fetch` y partir de `origin/main` (puede haber cambios de otras sesiones).
 
 ## Qué NO hacer
