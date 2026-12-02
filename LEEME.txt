@@ -519,7 +519,9 @@ Leela una vez de punta a punta; después usala como consulta.
      { nombre: "Chañarmuyo", varietal: "Malbec 2022", region: "La Rioja", tipo: "tinto", estuvo: "la Reserva de octubre", precio: "13700", precio6: "12700", foto: "enc-chanarmuyo-foto.webp" },
      tipo       "tinto", "blanco" o "rosado" (arma los filtros)
      estuvo     en qué caja estuvo (sale a mano: «estuvo en ...»)
-     precio     una botella, sin puntos ni $. Vacío = «Precio a confirmar»
+     precio     una botella, sin puntos ni $. Vacío = dice «Consultar
+                disponibilidad» y el botón «Consultar» le abre WhatsApp
+                al cliente para preguntar si hay (no va al carrito)
      precio6    cada botella llevando la caja de 6 (el total de la caja
                 sale solo). Hoy es $1.000 menos que la botella.
      foto       la botella en assets/img (vacío = una botella dibujada)

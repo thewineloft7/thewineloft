@@ -194,7 +194,8 @@ window.__BRAND__ = {
      va entre llaves { }, separado del siguiente por una coma.
      tipo: "tinto", "blanco" o "rosado" (arma los filtros).
      estuvo: en qué caja estuvo (sale a mano: «estuvo en la Reserva de octubre»).
-     precio: una botella, sin puntos ni $. Vacío ("") = «Precio a confirmar».
+     precio: una botella, sin puntos ni $. Vacío ("") = dice «Consultar
+             disponibilidad» y el botón «Consultar» abre WhatsApp.
      precio6: cada botella llevando la caja de 6 (el total de la caja se
               calcula solo). Vacío = el mismo precio que una botella.
      foto: la botella en assets/img (vacío = una botella dibujada).
@@ -308,6 +309,8 @@ window.__BRAND__ = {
      distinto ({detalle} es la lista de combos, uno por renglón).
      botellas = el pedido del carrito (vinos por encargue, en stock y
      espumantes), sin cajas ni dúos ({detalle} = una botella o caja por renglón).
+     disponibilidad = el botón «Consultar» de un vino sin precio ({formato} =
+     «por botella» o «caja de 6», según lo que eligió).
      ------------------------------------------------------------------ */
 
   mensajes: {
@@ -318,7 +321,8 @@ window.__BRAND__ = {
     encargue: "Hola! Quiero encargar {vino}. ¿Me confirman el precio y cuándo lo tienen?",
     encargueConsulta: "Hola! Quiero consultar por un vino por encargue.",
     espumante: "Hola! Quiero comprar {cantidad} de {vino} ({total}). ¿Me confirman la entrega?",
-    botellas: "Hola! Quiero hacer este pedido ({total}):\n{detalle}\nEntrega: {direccion}.\nNombre: {nombre} · WhatsApp: {telefono}"
+    botellas: "Hola! Quiero hacer este pedido ({total}):\n{detalle}\nEntrega: {direccion}.\nNombre: {nombre} · WhatsApp: {telefono}",
+    disponibilidad: "Hola! Quiero consultar la disponibilidad de {vino} ({formato})."
   },
 
   /* ------------------------------------------------------------------

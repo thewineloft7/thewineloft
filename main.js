@@ -65,7 +65,8 @@
     consulta: "Hola! Quiero saber más sobre The Wine Loft.",
     encargue: "Hola! Quiero encargar {vino}. ¿Me confirman el precio y cuándo lo tienen?",
     encargueConsulta: "Hola! Quiero consultar por un vino por encargue.",
-    espumante: "Hola! Quiero comprar {cantidad} de {vino} ({total}). ¿Me confirman la entrega?"
+    espumante: "Hola! Quiero comprar {cantidad} de {vino} ({total}). ¿Me confirman la entrega?",
+    disponibilidad: "Hola! Quiero consultar la disponibilidad de {vino} ({formato})."
   };
 
   /* ------------------------------------------------------------------
@@ -2213,7 +2214,7 @@
   }
   function htmlPrecio(b) {
     var f = formato[b.id] || "u";
-    if (!b.precio) return '<p class="t-pz t-pz--conf">Precio a confirmar<small>' + (f === "u" ? "por botella" : "caja de " + b.caja + " botellas") + "</small></p>";
+    if (!b.precio) return '<p class="t-pz t-pz--conf">Consultar disponibilidad<small>' + (f === "u" ? "por botella" : "caja de " + b.caja + " botellas") + "</small></p>";
     var igual = b.precio6 === b.precio;
     return '<p class="t-pz">' + (f === "u"
       ? money(b.precio) + "<small>la botella" + (igual ? "" : " · " + money(b.precio6) + " c/u llevando " + b.caja) + "</small>"
@@ -2229,13 +2230,19 @@
       '<rect x="150" y="304" width="100" height="116" rx="3" fill="#F1E7D3"/><text x="200" y="368" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="26" fill="#151E31">' +
       esc(inicial(b.nombre)) + "</text></svg>";
   }
+  /* Vinos sin precio: «Consultar» abre WhatsApp preguntando por la disponibilidad */
+  function linkDisp(b) {
+    var f = formato[b.id] || "u";
+    return waLink(MENSAJES("disponibilidad", { vino: nombreBot(b), formato: f === "u" ? "por botella" : "caja de " + b.caja }));
+  }
   function htmlBotella(b) {
     var oscura = b.grupo === "enc";
     var media = b.foto ? '<img src="' + esc(b.foto) + '" alt="Botella de ' + esc(b.nombre) + '" loading="lazy">' : (oscura ? dibujoBotella(b) : '<span class="enc__mono" style="position:absolute;inset:0;display:grid;place-items:center" aria-hidden="true">' + esc(inicial(b.nombre)) + "</span>");
     var chip = b.grupo === "stock" ? '<span class="t-chip t-chip--stock">En stock</span>' : '<span class="t-chip">Por encargue</span>';
     var meta = b.clase === "espumante" ? "Espumante" : [b.varietal, b.region].filter(Boolean).join(" · ");
-    var accion = hasWA ? '<button class="t-btn ' + (oscura ? "" : "t-btn--ink") + '" type="button" data-t-add="' + b.id + '">' + (b.grupo === "stock" ? "Agregar" : "Encargar") + "</button>"
-      : '<p class="t-meta">Muy pronto lo vas a poder pedir por WhatsApp.</p>';
+    var accion = !hasWA ? '<p class="t-meta">Muy pronto lo vas a poder pedir por WhatsApp.</p>'
+      : !b.precio ? '<a class="t-btn ' + (oscura ? "" : "t-btn--ink") + '" href="' + esc(linkDisp(b)) + '" target="_blank" rel="noopener" data-t-disp="' + b.id + '">Consultar</a>'
+      : '<button class="t-btn ' + (oscura ? "" : "t-btn--ink") + '" type="button" data-t-add="' + b.id + '">' + (b.grupo === "stock" ? "Agregar" : "Encargar") + "</button>";
     return '<article class="t-prod' + (oscura ? " t-prod--dk" : "") + ' rv" data-t-card="' + b.id + '"><figure class="t-prod__fig">' + media + chip + "</figure>" +
       '<div class="t-body"><h3>' + esc(b.nombre) + "</h3>" + (meta ? '<p class="t-meta">' + esc(meta) + "</p>" : "") +
       (b.estuvo ? '<p class="hand">estuvo en ' + esc(b.estuvo) + "</p>" : "") +
@@ -2646,8 +2653,9 @@
         var id = b.getAttribute("data-t-seg"), f = b.getAttribute("data-f"), x = bot(id);
         formato[id] = f;
         $$('[data-t-seg="' + id + '"]').forEach(function (s) { s.setAttribute("aria-pressed", String(s.getAttribute("data-f") === f)); });
-        var card = b.closest("[data-t-card]"), pz = card && $(".t-pz", card);
+        var card = b.closest("[data-t-card]"), pz = card && $(".t-pz", card), disp = card && $("[data-t-disp]", card);
         if (pz && x) pz.outerHTML = htmlPrecio(x);
+        if (disp && x) disp.href = linkDisp(x);
       } else if (b.hasAttribute("data-t-add")) {
         agregarBot(b.getAttribute("data-t-add"));
       } else if (b.hasAttribute("data-t-filtro")) {
@@ -2672,6 +2680,10 @@
       } else if (b.hasAttribute("data-t-atras")) {
         if (PASOS_CARRITO[pasoCarrito] === "envio") { try { datosEnvio(); } catch (err) { /* nada */ } $("#eErr") && ($("#eErr").textContent = ""); }
         pasoCarrito = Math.max(0, pasoCarrito - 1); renderCarrito();
+      } else if (b.hasAttribute("data-t-disp")) {
+        var xd = bot(b.getAttribute("data-t-disp"));
+        pixel("Contact");
+        if (xd) avisar("Consulta de disponibilidad: " + nombreBot(xd), { "Qué hizo": "Tocó «Consultar» en un vino sin precio: se le abrió WhatsApp para preguntar si hay.", "Vino": nombreBot(xd), "Perfil en la página": user && !user.demo ? user.name : "", "Fecha": ahora() });
       } else if (b.hasAttribute("data-t-consulta")) {
         pixel("Contact");
         avisar("Consulta por encargue", { "Qué hizo": "Tocó «Consultar por WhatsApp» en «Por encargue».", "Perfil en la página": user && !user.demo ? user.name : "", "Fecha": ahora() });

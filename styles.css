@@ -1314,7 +1314,7 @@ section, .club-wrap { scroll-margin-top: calc(var(--hd) + var(--t-sec)); }
 .t-pz { font-family: var(--f-display); font-size: 1.45rem; line-height: 1.1; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .t-pz small { display: block; color: var(--ink-muted); font-family: var(--f-body); font-size: 0.78rem; line-height: 1.35; white-space: normal; }
 .t-prod--dk .t-pz small { color: var(--muted); }
-.t-pz--conf { font-size: 1.12rem; }
+.t-pz--conf { font-size: 1.12rem; white-space: normal; }
 .t-prod .t-btn { min-height: 44px; margin-top: auto; padding: 0 10px; font-size: 0.88rem; }
 .t-vacio { grid-column: 1 / -1; padding: 24px 18px; border: 1.5px dashed var(--ink-line); border-radius: 16px; color: var(--ink-muted); text-align: center; }
 .t-vacio p { margin-bottom: 14px; }
